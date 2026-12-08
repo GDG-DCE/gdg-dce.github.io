@@ -1,0 +1,125 @@
+---
+---
+
+<!-- Fluid Aurora Cursor: crisp white core + subtle frosted ring + soft white halo -->
+<div
+  id="aurora-cursor-halo"
+  class="fixed top-0 left-0 w-12 h-12 rounded-full pointer-events-none z-[9997] hidden md:block -translate-x-1/2 -translate-y-1/2 blur-md opacity-60 transition-[width,height,opacity] duration-300 ease-out will-change-transform"
+  style="background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 70%);"
+></div>
+<div
+  id="aurora-cursor-trail"
+  class="fixed top-0 left-0 w-6 h-6 rounded-full border border-white/25 bg-white/[0.03] backdrop-blur-[2px] pointer-events-none z-[9998] hidden md:block -translate-x-1/2 -translate-y-1/2 transition-[width,height,border-color,background-color] duration-200 ease-out will-change-transform"
+></div>
+<div
+  id="aurora-cursor-core"
+  class="fixed top-0 left-0 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.75)] pointer-events-none z-[9999] hidden md:block -translate-x-1/2 -translate-y-1/2 will-change-transform"
+></div>
+
+<style is:global>
+  @media (hover: hover) and (pointer: fine) {
+    html.has-aurora-cursor,
+    html.has-aurora-cursor * {
+      cursor: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!isFinePointer) return;
+
+    const core = document.getElementById('aurora-cursor-core');
+    const trail = document.getElementById('aurora-cursor-trail');
+    const halo = document.getElementById('aurora-cursor-halo');
+    if (!core || !trail || !halo) return;
+
+    document.documentElement.classList.add('has-aurora-cursor');
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let trailX = mouseX;
+    let trailY = mouseY;
+    let haloX = mouseX;
+    let haloY = mouseY;
+    let magneticTarget: HTMLElement | null = null;
+
+    const setHoverState = (hovering: boolean) => {
+      if (hovering) {
+        trail.style.width = '46px';
+        trail.style.height = '46px';
+        trail.style.borderColor = 'rgba(255, 255, 255, 0.55)';
+        trail.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+        halo.style.width = '76px';
+        halo.style.height = '76px';
+        halo.style.background =
+          'radial-gradient(circle, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 70%)';
+        core.style.boxShadow = '0 0 16px rgba(255, 255, 255, 0.95)';
+      } else {
+        trail.style.width = '24px';
+        trail.style.height = '24px';
+        trail.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+        trail.style.backgroundColor = 'rgba(255, 255, 255, 0.03)';
+        halo.style.width = '48px';
+        halo.style.height = '48px';
+        halo.style.background =
+          'radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 70%)';
+        core.style.boxShadow = '0 0 12px rgba(255, 255, 255, 0.75)';
+      }
+    };
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        core.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+
+        const target = (e.target as HTMLElement | null)?.closest(
+          'a, button, summary, [role="button"], input, textarea, select'
+        ) as HTMLElement | null;
+
+        if (target && target !== magneticTarget) {
+          magneticTarget = target;
+          setHoverState(true);
+        } else if (!target && magneticTarget) {
+          magneticTarget = null;
+          setHoverState(false);
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('mousedown', () => {
+      trail.style.transform = `translate3d(${trailX}px, ${trailY}px, 0) translate(-50%, -50%) scale(0.78)`;
+    });
+
+    window.addEventListener('mouseup', () => {
+      trail.style.transform = `translate3d(${trailX}px, ${trailY}px, 0) translate(-50%, -50%) scale(1)`;
+    });
+
+    const tick = () => {
+      let destX = mouseX;
+      let destY = mouseY;
+
+      if (magneticTarget) {
+        const rect = magneticTarget.getBoundingClientRect();
+        destX = mouseX + (rect.left + rect.width / 2 - mouseX) * 0.22;
+        destY = mouseY + (rect.top + rect.height / 2 - mouseY) * 0.22;
+      }
+
+      trailX += (destX - trailX) * 0.2;
+      trailY += (destY - trailY) * 0.2;
+      haloX += (destX - haloX) * 0.1;
+      haloY += (destY - haloY) * 0.1;
+
+      trail.style.transform = `translate3d(${trailX.toFixed(2)}px, ${trailY.toFixed(2)}px, 0) translate(-50%, -50%)`;
+      halo.style.transform = `translate3d(${haloX.toFixed(2)}px, ${haloY.toFixed(2)}px, 0) translate(-50%, -50%)`;
+
+      requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+  });
+</script>

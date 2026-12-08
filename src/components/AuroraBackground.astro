@@ -1,0 +1,124 @@
+---
+---
+
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+  <!-- Drifting Google Color Aurora Orbs -->
+  <div
+    id="aurora-blue"
+    class="aurora-orb absolute -top-24 -left-24 w-[34rem] h-[34rem] rounded-full bg-[#4285F4]/20 blur-[120px] will-change-transform"
+  ></div>
+  <div
+    id="aurora-red"
+    class="aurora-orb absolute top-1/4 -right-28 w-[30rem] h-[30rem] rounded-full bg-[#EA4335]/18 blur-[120px] will-change-transform"
+  ></div>
+  <div
+    id="aurora-green"
+    class="aurora-orb absolute -bottom-28 left-1/4 w-[36rem] h-[28rem] rounded-full bg-[#0F9D58]/16 blur-[130px] will-change-transform"
+  ></div>
+  <div
+    id="aurora-yellow"
+    class="aurora-orb absolute top-2/3 right-1/4 w-[26rem] h-[26rem] rounded-full bg-[#F4B400]/14 blur-[110px] will-change-transform"
+  ></div>
+
+  <!-- Interactive Cursor Spotlight Glow -->
+  <div
+    id="aurora-cursor-glow"
+    class="fixed top-0 left-0 w-[26rem] h-[26rem] rounded-full opacity-0 blur-[100px] -translate-x-1/2 -translate-y-1/2 transition-[opacity,background-color] duration-500 will-change-transform"
+    style="background-color: rgba(66, 133, 244, 0.16);"
+  ></div>
+</div>
+
+<style>
+  @keyframes auroraFloatA {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(45px, 35px, 0) scale(1.08); }
+  }
+  @keyframes auroraFloatB {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+    50% { transform: translate3d(-40px, 50px, 0) scale(0.95); }
+  }
+  @keyframes auroraFloatC {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.98); }
+    50% { transform: translate3d(35px, -40px, 0) scale(1.06); }
+  }
+
+  #aurora-blue {
+    animation: auroraFloatA 16s ease-in-out infinite;
+  }
+  #aurora-red {
+    animation: auroraFloatB 19s ease-in-out infinite;
+  }
+  #aurora-green {
+    animation: auroraFloatC 22s ease-in-out infinite;
+  }
+  #aurora-yellow {
+    animation: auroraFloatA 18s ease-in-out infinite reverse;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const glow = document.getElementById('aurora-cursor-glow');
+    if (!glow) return;
+
+    const GLOW_COLORS = [
+      'rgba(66, 133, 244, 0.18)',  // Blue
+      'rgba(234, 67, 53, 0.16)',   // Red
+      'rgba(244, 180, 0, 0.15)',   // Yellow
+      'rgba(15, 157, 88, 0.16)',   // Green
+    ];
+
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+    let active = false;
+    let colorIdx = 0;
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!active) {
+          currentX = targetX;
+          currentY = targetY;
+          active = true;
+          glow.style.opacity = '1';
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', () => {
+      active = false;
+      glow.style.opacity = '0';
+    });
+
+    // Shift spotlight tint gently across Google colors as user scrolls
+    window.addEventListener(
+      'scroll',
+      () => {
+        const scrollRatio =
+          window.scrollY / Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        const nextIdx = Math.min(3, Math.floor(scrollRatio * 4));
+        if (nextIdx !== colorIdx) {
+          colorIdx = nextIdx;
+          glow.style.backgroundColor = GLOW_COLORS[colorIdx];
+        }
+      },
+      { passive: true }
+    );
+
+    const animate = () => {
+      if (active) {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+        glow.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      }
+      requestAnimationFrame(animate);
+    };
+
+    requestAnimationFrame(animate);
+  });
+</script>

@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import AuroraBackground from "../components/AuroraBackground.astro";
+import AuroraCursor from "../components/AuroraCursor.astro";
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GDG on Campus DCE | Terms of Service</title>
+  </head>
+  <body class="bg-[#121212] text-white font-sans antialiased overflow-x-hidden relative min-h-screen">
+    <AuroraBackground />
+    <AuroraCursor />
+    <Navbar />
+
+    <main style="padding-top: 13rem;" class="relative z-10 max-w-4xl mx-auto px-10 pb-28">
+      <div class="inline-block group cursor-default mb-8">
+        <h1 class="text-4xl md:text-6xl font-black text-white tracking-tighter">Terms of Service</h1>
+        <div class="w-0 group-hover:w-28 h-1.5 bg-[#F4B400] rounded-full mt-4 transition-all duration-500 ease-out"></div>
+      </div>
+
+      <div class="space-y-8 text-gray-300 leading-relaxed bg-[#1a1c23]/90 border border-white/10 rounded-3xl p-8 md:p-12">
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">1. Independent Student Community</h2>
+          <p>
+            GDG on Campus at Dhanalakshmi College of Engineering (DCE) is an independent student-led developer group supported by Google's GDG program. Content and views expressed by student organizers do not represent official statements by Google LLC.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">2. Event Participation & Media</h2>
+          <p>
+            Attendance at chapter workshops and hackathons is voluntary and subject to the{" "}
+            <a href="https://gdg.community.dev/participation-terms/" target="_blank" rel="noopener noreferrer" class="text-[#4285F4] underline hover:text-white">
+              GDG Event Participation Terms
+            </a>. Photos and session highlights captured during campus events may be shared on official chapter channels and our Blogs Wall of Fame.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">3. Educational Resources & Open Source</h2>
+          <p>
+            Codelabs, slide decks, and starter repositories shared on this site are provided for educational purposes under their respective open-source licenses. Also review the{" "}
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" class="text-[#F4B400] underline hover:text-white">
+              Google Terms of Service
+            </a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>

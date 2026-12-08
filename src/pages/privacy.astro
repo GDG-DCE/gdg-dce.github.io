@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import AuroraBackground from "../components/AuroraBackground.astro";
+import AuroraCursor from "../components/AuroraCursor.astro";
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GDG on Campus DCE | Privacy Policy</title>
+  </head>
+  <body class="bg-[#121212] text-white font-sans antialiased overflow-x-hidden relative min-h-screen">
+    <AuroraBackground />
+    <AuroraCursor />
+    <Navbar />
+
+    <main style="padding-top: 13rem;" class="relative z-10 max-w-4xl mx-auto px-10 pb-28">
+      <div class="inline-block group cursor-default mb-8">
+        <h1 class="text-4xl md:text-6xl font-black text-white tracking-tighter">Privacy Policy</h1>
+        <div class="w-0 group-hover:w-28 h-1.5 bg-[#0F9D58] rounded-full mt-4 transition-all duration-500 ease-out"></div>
+      </div>
+
+      <div class="space-y-8 text-gray-300 leading-relaxed bg-[#1a1c23]/90 border border-white/10 rounded-3xl p-8 md:p-12">
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">1. Information We Collect</h2>
+          <p>
+            This website is a static informational portal and does not track you with invasive cookies. When you RSVP for events or join our chapter through{" "}
+            <a href="https://gdg.community.dev/gdg-on-campus-dhanalakshmi-college-of-engineering-chennai-india/" target="_blank" rel="noopener noreferrer" class="text-[#4285F4] underline hover:text-white">
+              gdg.community.dev
+            </a>, registration details are processed under Google's platform privacy framework.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">2. How Information Is Used</h2>
+          <p>
+            Information shared during event RSVPs, speaker submissions, or Wall of Fame requests is used solely to coordinate campus events, verify attendance, and feature approved community highlights.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">3. Third-Party Services & Google Privacy</h2>
+          <p>
+            Embedded trailers (YouTube), community forms, and external links are governed by their respective privacy policies, including the{" "}
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#0F9D58] underline hover:text-white">
+              Google Privacy Policy
+            </a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>

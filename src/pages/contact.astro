@@ -1,0 +1,90 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import AuroraBackground from "../components/AuroraBackground.astro";
+import AuroraCursor from "../components/AuroraCursor.astro";
+
+const emailAddress = "gdg.dcechapter26@gmail.com";
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}&su=Hello%20GDG%20on%20Campus%20DCE`;
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GDG on Campus DCE | Contact</title>
+  </head>
+  <body class="bg-[#121212] text-white font-sans antialiased overflow-x-hidden relative min-h-screen">
+    <AuroraBackground />
+    <AuroraCursor />
+    <Navbar />
+
+    <main style="padding-top: 13rem;" class="relative z-10 max-w-5xl mx-auto px-10 pb-28">
+      <div class="inline-block group cursor-default mb-6">
+        <h1 class="text-5xl md:text-7xl font-black text-white tracking-tighter">Contact Us</h1>
+        <div class="w-0 group-hover:w-28 h-1.5 bg-[#4285F4] rounded-full mt-4 transition-all duration-500 ease-out"></div>
+      </div>
+      <p class="text-xl text-gray-400 max-w-2xl mb-16 leading-relaxed">
+        Have a question about workshops, hackathons, speaker opportunities, or campus collaborations? Reach out directly to the GDG on Campus DCE team.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-14 pt-12 border-t border-white/10">
+        <!-- Direct Email Section -->
+        <div class="flex flex-col items-start">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#4285F4] mb-3">Official Chapter Email</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-white mb-3 break-all">{emailAddress}</h2>
+          <p class="text-gray-400 text-base leading-relaxed mb-7">
+            Open Gmail directly in your browser or copy our email address with one click.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href={gmailComposeUrl} target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-[#4285F4] hover:bg-blue-600 text-white font-bold rounded-full text-sm transition-colors">
+              Open in Gmail
+            </a>
+            <button id="copy-email-btn" data-email={emailAddress} type="button" class="px-6 py-3 bg-white/10 hover:bg-white hover:text-black text-white font-bold rounded-full text-sm transition-colors cursor-pointer">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Community & Campus Section -->
+        <div class="flex flex-col items-start">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0F9D58] mb-3">Community & Campus</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Dhanalakshmi College of Engineering</h2>
+          <p class="text-gray-400 text-base leading-relaxed mb-7">
+            Dr. V.P.R. Nagar, Off. Tambaram – Sriperumbudur Road, Manimangalam, Chennai, Tamil Nadu.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://chat.whatsapp.com/JIckDDOIn1tEqUa07cDHY8" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-[#0F9D58] hover:bg-green-600 text-white font-bold rounded-full text-sm transition-colors">
+              WhatsApp Group
+            </a>
+            <a href="https://www.instagram.com/gdg_dce26" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/10 hover:bg-white hover:text-black text-white font-bold rounded-full text-sm transition-colors">
+              Instagram
+            </a>
+            <a href="https://github.com/GDG-DCE" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/10 hover:bg-white hover:text-black text-white font-bold rounded-full text-sm transition-colors">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('copy-email-btn');
+        btn?.addEventListener('click', async () => {
+          const email = btn.getAttribute('data-email') || 'gdg.dcechapter26@gmail.com';
+          await navigator.clipboard.writeText(email);
+          const original = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 2000);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import AuroraBackground from "../components/AuroraBackground.astro";
+import AuroraCursor from "../components/AuroraCursor.astro";
+
+const eventFiles = Object.values(import.meta.glob('../content/events/*.md', { eager: true }));
+const upcomingEvents = eventFiles.filter((event: any) => event.frontmatter.status === 'upcoming');
+const pastEvents = eventFiles.filter((event: any) => event.frontmatter.status === 'past');
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GDG on Campus DCE | Events</title>
+    <meta name="description" content="Upcoming and past events from GDG on Campus at Dhanalakshmi College of Engineering. Workshops, hackathons, and speaker sessions." />
+    <meta property="og:title" content="GDG on Campus DCE | Events" />
+    <meta property="og:description" content="Join our upcoming workshops, hackathons, and speaker sessions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/logo-gdg.png" />
+  </head>
+  <body class="bg-[#121212] text-white font-sans antialiased overflow-x-hidden relative min-h-screen">
+    
+    <!-- Living Google Aurora Mesh & Subtle White Aurora Cursor -->
+    <AuroraBackground />
+    <AuroraCursor />
+
+    <Navbar />
+
+    <header class="relative z-10 w-full pt-48 pb-10 px-10 md:px-20 flex flex-col items-start text-left overflow-hidden">
+      <div class="inline-block group cursor-default relative z-10">
+        <h1 class="text-5xl md:text-7xl font-black text-white tracking-tighter drop-shadow-2xl">Events & RSVPs</h1>
+        <div class="w-0 group-hover:w-32 h-1.5 bg-[#4285F4] rounded-full mt-4 transition-all duration-500 ease-out"></div>
+      </div>
+      <p class="text-xl text-gray-400 mt-6 max-w-2xl relative z-10">Join our upcoming workshops, hackathons, and speaker sessions. Learn, connect, and build together.</p>
+    </header>
+
+    <!-- Upcoming Events (Google Blue 3D Extruded Hover) -->
+    <section class="relative z-10 w-full px-10 md:px-20 pt-16 pb-10">
+      <div class="max-w-7xl mx-auto w-full flex flex-col items-start text-left">
+        <h2 class="text-3xl font-bold text-white tracking-tight mb-8">Upcoming Events</h2>
+        
+        {upcomingEvents.length === 0 ? (
+          <div class="w-full bg-[#1a1c23] border border-white/5 rounded-2xl p-10 text-center">
+            <svg class="w-12 h-12 text-gray-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <p class="text-gray-400 text-lg">No upcoming events at the moment. Stay tuned!</p>
+          </div>
+        ) : (
+          <div class="grid grid-cols-1 gap-8 w-full">
+            {upcomingEvents.map((event: any) => (
+              <div class="flex flex-col md:flex-row bg-[#1e1e1e] rounded-2xl overflow-hidden border-2 border-white/10 hover:border-[#4285F4] hover:-translate-x-1.5 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_#4285F4] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-300 ease-out group">
+                <div class="w-full md:w-80 h-48 md:h-auto bg-[#1a1c23] flex items-center justify-center overflow-hidden relative shrink-0">
+                  {event.frontmatter.image ? (
+                    <img src={event.frontmatter.image} alt={event.frontmatter.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  ) : (
+                    <span class="text-gray-500 text-sm">No Image</span>
+                  )}
+                </div>
+                <div class="p-8 flex flex-col justify-center flex-grow">
+                  <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-[#4285F4] transition-colors">{event.frontmatter.title}</h3>
+                  {event.frontmatter.description && <p class="text-gray-400 mb-4">{event.frontmatter.description}</p>}
+                  <div class="flex flex-wrap gap-4 text-sm text-gray-300 mb-6">
+                    {event.frontmatter.date && <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-[#4285F4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>{event.frontmatter.date}</span>}
+                    {event.frontmatter.time && <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-[#0F9D58]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>{event.frontmatter.time}</span>}
+                    {event.frontmatter.location && <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-[#EA4335]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>{event.frontmatter.location}</span>}
+                  </div>
+                  {event.frontmatter.rsvpLink && <a href={event.frontmatter.rsvpLink} target="_blank" class="inline-block px-6 py-2.5 bg-[#4285F4] text-white font-bold rounded-lg hover:bg-blue-600 transition-colors w-fit">RSVP Now</a>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Past Events (Google Green Unified 3D Extruded Hover) -->
+    <section class="relative z-10 w-full px-10 md:px-20 pt-10 pb-32">
+      <div class="max-w-7xl mx-auto w-full flex flex-col items-start text-left">
+        <h2 class="text-3xl font-bold text-white tracking-tight mb-8">Past Events</h2>
+        
+        {pastEvents.length === 0 ? (
+           <p class="text-gray-500 italic">No past events yet.</p>
+        ) : (
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+            {pastEvents.map((event: any) => (
+              <div class="flex flex-col bg-[#1e1e1e] rounded-2xl overflow-hidden border-2 border-white/10 hover:border-[#0F9D58] hover:-translate-x-1.5 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_#0F9D58] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-300 ease-out group">
+                <div class="w-full h-48 bg-[#1a1c23] flex items-center justify-center overflow-hidden relative">
+                  {event.frontmatter.image ? (
+                    <img src={event.frontmatter.image} alt={event.frontmatter.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  ) : (
+                    <span class="text-gray-500 text-sm">No Image</span>
+                  )}
+                  <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full z-20 border border-white/10">{event.frontmatter.date}</div>
+                </div>
+                <div class="p-6 flex flex-col flex-grow bg-[#1a1c23]">
+                  <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#0F9D58] transition-colors">{event.frontmatter.title}</h3>
+                  {event.frontmatter.description && <p class="text-gray-400 text-sm leading-relaxed">{event.frontmatter.description}</p>}
+                  {event.frontmatter.location && <p class="text-gray-500 text-xs mt-3">{event.frontmatter.location}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <button id="scrollToTopBtn" class="fixed bottom-24 right-10 bg-[#4285F4] hover:bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 opacity-0 translate-y-10 pointer-events-none z-50 focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <Footer />
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 500) {
+            scrollToTopBtn?.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            scrollToTopBtn?.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else {
+            scrollToTopBtn?.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            scrollToTopBtn?.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+        });
+        scrollToTopBtn?.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    </script>
+  </body>
+</html>

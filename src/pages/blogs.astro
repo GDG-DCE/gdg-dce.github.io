@@ -1,0 +1,341 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import AuroraBackground from "../components/AuroraBackground.astro";
+import AuroraCursor from "../components/AuroraCursor.astro";
+
+const blogFiles = Object.values(import.meta.glob('../content/blogs/*.md', { eager: true }));
+blogFiles.sort((a: any, b: any) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
+
+const hashtags = ["#GDGoCDCE", "#GDGDCE", "#BuildWithGDG", "#GDGOnCampus"];
+const submitPostGmailUrl =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=gdg.dcechapter26@gmail.com&su=Feature%20My%20Post%20on%20GDGoC%20DCE%20Wall&body=Hi%20GDGoC%20DCE%20Team%2C%0A%0AHere%20is%20my%20LinkedIn%20post%20link%20to%20feature%20on%20the%20Blogs%20Wall%20of%20Fame%3A%0A";
+const feedbackFormUrl = "https://forms.gle/iHTRwhh8grpBHbMH8";
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GDG on Campus DCE | Blogs & Wall of Fame</title>
+    <meta name="description" content="Event highlights, member LinkedIn shoutouts, tech articles, and anonymous community feedback for GDG on Campus DCE." />
+    <meta property="og:title" content="GDG on Campus DCE | Blogs & Wall of Fame" />
+    <meta property="og:description" content="Explore event recaps, member stories, and community highlights from GDG on Campus DCE." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/logo-gdg.png" />
+  </head>
+  <body class="bg-[#121212] text-white font-sans antialiased overflow-x-hidden relative min-h-screen">
+    
+    <!-- Living Google Aurora Mesh & Subtle White Aurora Cursor -->
+    <AuroraBackground />
+    <AuroraCursor />
+
+    <Navbar />
+
+    <!-- Hero Header & Copyable Hashtag Callout Banner -->
+    <header class="relative z-10 w-full pt-48 pb-10 px-10 md:px-20 flex flex-col items-start text-left overflow-hidden">
+      <div class="inline-block group cursor-default relative z-10">
+        <h1 class="text-5xl md:text-7xl font-black text-white tracking-tighter drop-shadow-2xl">Blogs & Wall of Fame</h1>
+        <div class="w-0 group-hover:w-32 h-1.5 bg-[#F4B400] rounded-full mt-4 transition-all duration-500 ease-out"></div>
+      </div>
+      <p class="text-xl text-gray-400 mt-6 max-w-2xl relative z-10">
+        Event recaps, member LinkedIn shoutouts, and student tech stories. Tag our official hashtags when you post about our sessions to get featured here!
+      </p>
+
+      <!-- Interactive Copyable Hashtag Strip -->
+      <div class="mt-8 w-full max-w-4xl bg-[#1e1e1e]/90 backdrop-blur-md border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-gray-400 mr-1">Tag Us:</span>
+          {hashtags.map((tag, idx) => {
+            const colors = [
+              "hover:border-[#4285F4] hover:text-[#4285F4]",
+              "hover:border-[#EA4335] hover:text-[#EA4335]",
+              "hover:border-[#0F9D58] hover:text-[#0F9D58]",
+              "hover:border-[#F4B400] hover:text-[#F4B400]",
+            ];
+            return (
+              <button
+                type="button"
+                data-tag={tag}
+                class={`hashtag-copy-btn px-3.5 py-1.5 rounded-full bg-[#121212] border border-white/10 text-sm font-bold text-gray-200 transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${colors[idx % colors.length]}`}
+              >
+                <span>{tag}</span>
+                <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              </button>
+            );
+          })}
+        </div>
+        <span id="copy-toast" class="text-xs font-bold text-[#0F9D58] opacity-0 transition-opacity duration-300 shrink-0">
+          Copied to clipboard!
+        </span>
+      </div>
+    </header>
+
+    <!-- Category Filter Pills & Bento Wall of Fame Grid -->
+    <section class="relative z-10 w-full px-10 md:px-20 pt-8 pb-20">
+      <div class="max-w-7xl mx-auto w-full">
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-3 mb-12" id="blog-filters">
+          <button data-filter="all" class="filter-pill active px-5 py-2.5 rounded-full font-bold text-sm bg-white text-black border border-white transition-all cursor-pointer">
+            All Highlights
+          </button>
+          <button data-filter="highlight" class="filter-pill px-5 py-2.5 rounded-full font-bold text-sm bg-[#202124] text-gray-300 border border-white/10 hover:border-[#4285F4] hover:text-white transition-all cursor-pointer">
+            Event Highlights
+          </button>
+          <button data-filter="linkedin" class="filter-pill px-5 py-2.5 rounded-full font-bold text-sm bg-[#202124] text-gray-300 border border-white/10 hover:border-[#0F9D58] hover:text-white transition-all cursor-pointer">
+            LinkedIn Shoutouts
+          </button>
+          <button data-filter="article" class="filter-pill px-5 py-2.5 rounded-full font-bold text-sm bg-[#202124] text-gray-300 border border-white/10 hover:border-[#F4B400] hover:text-white transition-all cursor-pointer">
+            Tech Articles
+          </button>
+        </div>
+
+        <!-- Bento / Masonry Wall Grid -->
+        {blogFiles.length === 0 ? (
+          <div class="w-full bg-[#1a1c23] border border-white/5 rounded-2xl p-12 text-center">
+            <p class="text-gray-400 text-lg">No highlights posted yet. Add Markdown files to <code class="text-white">src/content/blogs/</code> to populate the Wall of Fame!</p>
+          </div>
+        ) : (
+          <div id="blogs-bento-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+            {blogFiles.map((post: any) => {
+              const fm = post.frontmatter;
+              const isFeatured = Boolean(fm.featured);
+              const category = fm.category || 'highlight';
+
+              const theme =
+                category === 'linkedin'
+                  ? {
+                      borderHover: 'hover:border-[#0F9D58]',
+                      shadowHover: 'hover:shadow-[8px_8px_0px_0px_#0F9D58]',
+                      titleHover: 'group-hover:text-[#0F9D58]',
+                      badgeBg: 'bg-[#0F9D58]/15 text-[#0F9D58] border-[#0F9D58]/30',
+                      label: 'LinkedIn Wall of Fame',
+                    }
+                  : category === 'article'
+                  ? {
+                      borderHover: 'hover:border-[#F4B400]',
+                      shadowHover: 'hover:shadow-[8px_8px_0px_0px_#F4B400]',
+                      titleHover: 'group-hover:text-[#F4B400]',
+                      badgeBg: 'bg-[#F4B400]/15 text-[#F4B400] border-[#F4B400]/30',
+                      label: 'Tech Article',
+                    }
+                  : {
+                      borderHover: 'hover:border-[#4285F4]',
+                      shadowHover: 'hover:shadow-[8px_8px_0px_0px_#4285F4]',
+                      titleHover: 'group-hover:text-[#4285F4]',
+                      badgeBg: 'bg-[#4285F4]/15 text-[#4285F4] border-[#4285F4]/30',
+                      label: 'Event Highlight',
+                    };
+
+              return (
+                <article
+                  data-category={category}
+                  class={`blog-card ${isFeatured ? 'md:col-span-2' : ''} flex flex-col bg-[#1e1e1e] rounded-2xl overflow-hidden border-2 border-white/10 ${theme.borderHover} hover:-translate-x-1.5 hover:-translate-y-1.5 ${theme.shadowHover} active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-300 ease-out group`}
+                >
+                  {fm.image && (
+                    <div class={`w-full ${isFeatured ? 'h-64 md:h-72' : 'h-48'} bg-[#1a1c23] overflow-hidden relative`}>
+                      <img
+                        src={fm.image}
+                        alt={fm.title}
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/10">
+                        {fm.date}
+                      </div>
+                    </div>
+                  )}
+
+                  <div class="p-7 flex flex-col flex-grow bg-[#1a1c23]">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                      <span class={`text-xs font-bold px-3 py-1 rounded-full border ${theme.badgeBg}`}>
+                        {theme.label}
+                      </span>
+                      {!fm.image && (
+                        <span class="text-xs text-gray-500 font-medium">{fm.date}</span>
+                      )}
+                    </div>
+
+                    <h3 class={`text-2xl font-bold text-white mb-3 ${theme.titleHover} transition-colors`}>
+                      {fm.title}
+                    </h3>
+
+                    {fm.quote && (
+                      <blockquote class="border-l-2 border-white/20 pl-4 italic text-gray-300 text-sm leading-relaxed mb-4">
+                        "{fm.quote}"
+                      </blockquote>
+                    )}
+
+                    {fm.description && (
+                      <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
+                        {fm.description}
+                      </p>
+                    )}
+
+                    <div class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-4">
+                      <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-[#202124] border border-white/10 flex items-center justify-center text-xs font-black text-white">
+                          {(fm.author || 'GDG').slice(0, 2).toUpperCase()}
+                        </div>
+                        <div>
+                          <p class="text-sm font-bold text-white leading-tight">{fm.author}</p>
+                          {fm.role && <p class="text-xs text-gray-400">{fm.role}</p>}
+                        </div>
+                      </div>
+
+                      {fm.postUrl && (
+                        <a
+                          href={fm.postUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/10 hover:bg-white hover:text-black px-3.5 py-2 rounded-full transition-colors shrink-0"
+                        >
+                          <span>{category === 'linkedin' ? 'View Post' : 'Read More'}</span>
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Open Editorial Split Section: Wall of Fame Submission & Anonymous Feedback (Unboxed) -->
+    <section class="relative z-10 w-full px-10 md:px-20 pt-8 pb-32">
+      <div class="max-w-7xl mx-auto pt-16 border-t border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
+        
+        <!-- Left Column: Submit Your Post -->
+        <div class="flex flex-col items-start justify-between pl-6 border-l-4 border-[#4285F4] group">
+          <div>
+            <div class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#4285F4] mb-3">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <span>Community Spotlight</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight mb-4">
+              Get Featured on the Wall
+            </h2>
+            <p class="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
+              Shared your takeaways, project demo, or event photos on LinkedIn with <span class="text-white font-semibold">#GDGoCDCE</span>? Send us your post link and we'll spotlight you right here on our Wall of Fame.
+            </p>
+          </div>
+          <a
+            href={submitPostGmailUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 text-base font-bold text-[#4285F4] hover:text-white transition-colors group/link"
+          >
+            <span class="border-b-2 border-[#4285F4] pb-0.5 group-hover/link:border-white transition-colors">Submit Your Post via Gmail</span>
+            <svg class="w-4 h-4 transform group-hover/link:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+
+        <!-- Right Column: Safe Anonymous Feedback -->
+        <div class="flex flex-col items-start justify-between pl-6 border-l-4 border-[#EA4335] group">
+          <div>
+            <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-[#EA4335] mb-3">
+              <span>Safe Feedback Box</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight mb-4">
+              Help Shape GDGoC DCE
+            </h2>
+            <p class="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
+              Got ideas for future workshops, honest thoughts on our sessions, or suggestions to make the chapter better? Drop them safely—no email or identity is ever collected.
+            </p>
+          </div>
+          <a
+            href={feedbackFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 text-base font-bold text-[#EA4335] hover:text-white transition-colors group/link"
+          >
+            <span class="border-b-2 border-[#EA4335] pb-0.5 group-hover/link:border-white transition-colors">Open Anonymous Form</span>
+            <svg class="w-4 h-4 transform group-hover/link:translate-x-1 group-hover/link:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <button id="scrollToTopBtn" class="fixed bottom-24 right-10 bg-[#4285F4] hover:bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 opacity-0 translate-y-10 pointer-events-none z-50 focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <Footer />
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // One-click Hashtag Copy
+        const copyBtns = document.querySelectorAll<HTMLButtonElement>('.hashtag-copy-btn');
+        const toast = document.getElementById('copy-toast');
+        let toastTimer: number | null = null;
+
+        copyBtns.forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const tag = btn.dataset.tag || '';
+            try {
+              await navigator.clipboard.writeText(tag);
+              if (toast) {
+                toast.textContent = `Copied ${tag}!`;
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                if (toastTimer) window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(() => {
+                  toast.classList.remove('opacity-100');
+                  toast.classList.add('opacity-0');
+                }, 2000);
+              }
+            } catch {
+              // Clipboard fallback ignored
+            }
+          });
+        });
+
+        // Category Filter Pills
+        const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
+        const cards = document.querySelectorAll<HTMLElement>('.blog-card');
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter || 'all';
+
+            filterBtns.forEach((b) => {
+              b.classList.remove('bg-white', 'text-black', 'border-white');
+              b.classList.add('bg-[#202124]', 'text-gray-300', 'border-white/10');
+            });
+            btn.classList.remove('bg-[#202124]', 'text-gray-300', 'border-white/10');
+            btn.classList.add('bg-white', 'text-black', 'border-white');
+
+            cards.forEach((card) => {
+              const cat = card.dataset.category;
+              if (filter === 'all' || cat === filter) {
+                card.style.display = 'flex';
+              } else {
+                card.style.display = 'none';
+              }
+            });
+          });
+        });
+
+        // Scroll to Top Button
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 500) {
+            scrollToTopBtn?.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            scrollToTopBtn?.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else {
+            scrollToTopBtn?.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            scrollToTopBtn?.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+        });
+        scrollToTopBtn?.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    </script>
+  </body>
+</html>

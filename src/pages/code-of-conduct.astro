@@ -1,0 +1,68 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import AuroraBackground from "../components/AuroraBackground.astro";
+import AuroraCursor from "../components/AuroraCursor.astro";
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GDG on Campus DCE | Code of Conduct</title>
+  </head>
+  <body class="bg-[#121212] text-white font-sans antialiased overflow-x-hidden relative min-h-screen">
+    <AuroraBackground />
+    <AuroraCursor />
+    <Navbar />
+
+    <main style="padding-top: 13rem;" class="relative z-10 max-w-5xl mx-auto px-10 pb-28">
+      <div class="inline-block group cursor-default mb-8">
+        <h1 class="text-4xl md:text-6xl font-black text-white tracking-tighter">Code of Conduct</h1>
+        <div class="w-0 group-hover:w-28 h-1.5 bg-[#EA4335] rounded-full mt-4 transition-all duration-500 ease-out"></div>
+      </div>
+
+      <div class="space-y-8 text-gray-300 leading-relaxed bg-[#1a1c23]/90 border border-white/10 rounded-3xl p-8 md:p-12">
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">1. Inclusive & Harassment-Free Community</h2>
+          <p>
+            GDG on Campus at Dhanalakshmi College of Engineering (DCE) is dedicated to providing a welcoming, respectful, and harassment-free experience for everyone—regardless of background, skill level, gender, identity, disability, or branch of study.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">2. Expected Behavior</h2>
+          <p>
+            Be constructive, collaborative, and respectful during workshops, hackathons, speaker sessions, and online community discussions. Credit fellow builders when reusing open-source work and uphold academic and institutional integrity.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">3. Zero Tolerance for Unacceptable Conduct</h2>
+          <p>
+            Harassment, intimidation, disruptive behavior, spamming, or misrepresentation of chapter leadership is strictly prohibited and may result in removal from events or chapter activities.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-2">4. Official Google Community Guidelines</h2>
+          <p>
+            All events and interactions also follow the global{" "}
+            <a href="https://developers.google.com/community-guidelines" target="_blank" rel="noopener noreferrer" class="text-[#4285F4] underline hover:text-white">
+              Google Developers Community Guidelines
+            </a>{" "}
+            and{" "}
+            <a href="https://www.google.com/events/policy/anti-harassmentpolicy.html" target="_blank" rel="noopener noreferrer" class="text-[#4285F4] underline hover:text-white">
+              Google Event Anti-Harassment Policy
+            </a>. To report a concern, reach us at{" "}
+            <a href="/contact" class="text-[#EA4335] underline hover:text-white">Contact Us</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>

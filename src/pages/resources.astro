@@ -1,0 +1,216 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import AuroraBackground from "../components/AuroraBackground.astro";
+import AuroraCursor from "../components/AuroraCursor.astro";
+
+const codelabFiles = Object.values(import.meta.glob('../content/codelabs/*.md', { eager: true }));
+const archiveFiles = Object.values(import.meta.glob('../content/archives/*.md', { eager: true }));
+archiveFiles.sort((a: any, b: any) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GDG on Campus DCE | Resources</title>
+    <meta name="description" content="Learning resources, codelabs, weekly session archives, and tools from GDG on Campus at Dhanalakshmi College of Engineering." />
+    <meta property="og:title" content="GDG on Campus DCE | Resources" />
+    <meta property="og:description" content="Access codelabs, session archives, and developer tools from GDG on Campus DCE." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/logo-gdg.png" />
+  </head>
+  <body class="bg-[#121212] text-white font-sans antialiased overflow-x-hidden relative min-h-screen">
+    
+    <!-- Living Google Aurora Mesh & Subtle White Aurora Cursor -->
+    <AuroraBackground />
+    <AuroraCursor />
+
+    <Navbar />
+
+    <header class="relative z-10 w-full pt-48 pb-10 px-10 md:px-20 flex flex-col items-start text-left overflow-hidden">
+      <img src="/diversity-Photoroom.webp" alt="" class="absolute top-22 right-[-10%] md:right-10 w-[600px] md:w-[600px] opacity-65 pointer-events-none -z-10" />
+      <div class="inline-block group cursor-default relative z-10">
+        <h1 class="text-5xl md:text-7xl font-black text-white tracking-tighter drop-shadow-2xl">Resources & Archives</h1>
+        <div class="w-0 group-hover:w-32 h-1.5 bg-[#0F9D58] rounded-full mt-4 transition-all duration-500 ease-out"></div>
+      </div>
+      <p class="text-xl text-gray-400 mt-6 max-w-2xl relative z-10">Everything you need to learn, build, and present. Access our official repos, learning paths, and weekly session decks.</p>
+    </header>
+
+    <!-- Codelabs by Domain (Google Red 3D Extruded Hover) -->
+    <section id="codelabs-section" class="relative z-10 w-full px-10 md:px-20 pt-16 pb-20 border-b border-white/5">
+      <div class="max-w-7xl mx-auto w-full flex flex-col items-start text-left">
+        <div class="inline-block group cursor-default mb-12">
+          <h2 class="text-4xl md:text-5xl font-black text-white tracking-tighter">Codelabs by Domain</h2>
+          <div class="w-0 group-hover:w-24 h-1.5 bg-[#EA4335] rounded-full mt-4 transition-all duration-500 ease-out"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+          {codelabFiles.length === 0 ? (
+             <p class="text-gray-500 italic">No codelabs found. Add markdown files to src/content/codelabs/ to see them here.</p>
+          ) : (
+            codelabFiles.map((post: any) => (
+              <a href={post.frontmatter.link} target="_blank" class="flex flex-col bg-[#1e1e1e] rounded-2xl overflow-hidden border-2 border-white/10 hover:border-[#EA4335] hover:-translate-x-1.5 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_#EA4335] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-300 ease-out group">
+                <div class="w-full h-48 bg-white flex items-center justify-center overflow-hidden relative">
+                   <img src={post.frontmatter.image} alt={post.frontmatter.title} class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow bg-[#1a1c23]">
+                  <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-[#EA4335] transition-colors duration-300">{post.frontmatter.title}</h3>
+                  <p class="text-gray-400 text-sm leading-relaxed mb-4 flex-grow">{post.frontmatter.description}</p>
+                </div>
+              </a>
+            ))
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Archives (Google Yellow 3D Extruded Hover) -->
+    <section id="archives-section" class="relative z-10 w-full px-10 md:px-20 pt-20 pb-20">
+      <div class="max-w-7xl mx-auto w-full flex flex-col items-start text-left">
+        <div class="inline-block group cursor-default mb-12">
+          <h2 class="text-4xl md:text-5xl font-black text-white tracking-tighter">Weekly Archives</h2>
+          <div class="w-0 group-hover:w-24 h-1.5 bg-[#F4B400] rounded-full mt-4 transition-all duration-500 ease-out"></div>
+        </div>
+
+        <div class="w-full mb-16 bg-[#202124] border border-[#F4B400]/30 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-8 hover:border-[#F4B400]/60 transition-colors shadow-2xl">
+          <div class="flex items-center gap-6">
+            <div class="w-16 h-16 shrink-0 bg-[#F4B400]/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-[#F4B400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-white mb-2">Official Speaker Kit</h3>
+              <p class="text-gray-400">Download the GDG on Campus DCE presentation template and branding guidelines for your next session.</p>
+            </div>
+          </div>
+          <a href="#" class="shrink-0 px-6 py-3 bg-[#F4B400] text-black font-bold rounded-md hover:bg-yellow-500 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(244,180,0,0.3)]">
+            Download PPT
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+          {archiveFiles.length === 0 ? (
+             <p class="text-gray-500 italic col-span-full">No archives found. Add markdown files to src/content/archives/ to see them here.</p>
+          ) : (
+            archiveFiles.map((session: any) => (
+              <div class="flex flex-col bg-[#1e1e1e] rounded-2xl overflow-hidden border-2 border-white/10 hover:border-[#F4B400] hover:-translate-x-1.5 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_#F4B400] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-300 ease-out group">
+                <div class="w-full h-48 bg-white flex items-center justify-center overflow-hidden relative">
+                   <img src={session.frontmatter.image} alt={session.frontmatter.title} class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" />
+                   <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full z-20 border border-white/10 shadow-lg">{session.frontmatter.date}</div>
+                </div>
+                <div class="p-6 flex flex-col flex-grow bg-[#1a1c23]">
+                  <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-[#F4B400] transition-colors duration-300">{session.frontmatter.title}</h3>
+                  <div class="flex items-center gap-2 mb-6">
+                    <svg class="w-4 h-4 text-[#F4B400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span class="text-gray-300 text-sm font-medium">{session.frontmatter.speaker}</span>
+                  </div>
+                  <div class="mt-auto pt-4 border-t border-white/10">
+                    <a href={session.frontmatter.deckLink} target="_blank" class="inline-flex items-center gap-2 text-sm font-bold text-[#F4B400] hover:text-yellow-400 transition-colors group/link">
+                      View Deck
+                      <svg class="w-4 h-4 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Official GitHub Repository (Crisp White 3D Extruded Hover) -->
+    <section class="relative z-10 w-full px-10 max-w-7xl mx-auto pb-20 mt-10">
+      <div class="w-full bg-[#202124] border-2 border-white/10 hover:border-white hover:-translate-x-1.5 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_#ffffff] active:translate-x-0 active:translate-y-0 active:shadow-none rounded-3xl p-10 md:p-14 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-10 group transition-all duration-300 ease-out">
+        <div class="relative z-10 flex flex-col items-start max-w-xl">
+          <div class="flex items-center gap-4 mb-4">
+            <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            <h2 class="text-3xl md:text-4xl font-black tracking-tight text-white">Official GitHub Repository</h2>
+          </div>
+          <p class="text-gray-400 text-lg leading-relaxed">
+            The central hub for all GDG on Campus DCE projects. Explore open-source contributions, hackathon boilerplates, and code snippets from our workshops.
+          </p>
+        </div>
+        <a href="#" class="relative z-10 shrink-0 px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-all duration-300 transform group-hover:scale-105 flex items-center gap-2">
+          View Repository
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="relative z-10 w-full px-10 max-w-3xl mx-auto pb-32 mt-10">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-black text-white tracking-tighter">Frequently Asked Questions</h2>
+        <div class="w-16 h-1.5 bg-[#EA4335] rounded-full mt-4 mx-auto"></div>
+      </div>
+
+      <div class="space-y-4">
+        <details class="group bg-[#202124] border border-white/5 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer p-6 font-bold text-white hover:bg-white/5 transition-colors">
+            <span>What is GDG on Campus DCE?</span>
+            <span class="transition group-open:rotate-180"><svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg></span>
+          </summary>
+          <div class="px-6 pb-6 text-gray-400 leading-relaxed">
+            Google Developer Groups (GDG) on Campus are community groups for college and university students interested in Google developer technologies. GDG on Campus DCE is the chapter at Dhanalakshmi College of Engineering, focusing on peer-to-peer learning and building solutions for local businesses and communities.
+          </div>
+        </details>
+
+        <details class="group bg-[#202124] border border-white/5 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer p-6 font-bold text-white hover:bg-white/5 transition-colors">
+            <span>How do I access the Codelabs?</span>
+            <span class="transition group-open:rotate-180"><svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg></span>
+          </summary>
+          <div class="px-6 pb-6 text-gray-400 leading-relaxed">
+            Our codelabs are completely open-source. Simply scroll up to the "Codelabs by Domain" section, choose a topic you're interested in (like Web or Android), and click the link to start the guided tutorial directly from Google or our custom curriculum.
+          </div>
+        </details>
+
+        <details class="group bg-[#202124] border border-white/5 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer p-6 font-bold text-white hover:bg-white/5 transition-colors">
+            <span>Who can attend the weekly sessions?</span>
+            <span class="transition group-open:rotate-180"><svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg></span>
+          </summary>
+          <div class="px-6 pb-6 text-gray-400 leading-relaxed">
+            All students at Dhanalakshmi College of Engineering are welcome to attend! You don't need to be a Computer Science major or have extensive programming experience. We have sessions tailored for absolute beginners up to advanced developers.
+          </div>
+        </details>
+
+        <details class="group bg-[#202124] border border-white/5 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer p-6 font-bold text-white hover:bg-white/5 transition-colors">
+            <span>How can I contribute to the GitHub repository?</span>
+            <span class="transition group-open:rotate-180"><svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg></span>
+          </summary>
+          <div class="px-6 pb-6 text-gray-400 leading-relaxed">
+            We love open-source contributions! Check out our Official GitHub Repository link above, read the CONTRIBUTING.md file in our main branch for guidelines, fork the repository, make your changes, and submit a Pull Request.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <button id="scrollToTopBtn" class="fixed bottom-24 right-10 bg-[#4285F4] hover:bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 opacity-0 translate-y-10 pointer-events-none z-50 focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <Footer />
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 500) {
+            scrollToTopBtn?.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            scrollToTopBtn?.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else {
+            scrollToTopBtn?.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            scrollToTopBtn?.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+        });
+        scrollToTopBtn?.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    </script>
+  </body>
+</html>
