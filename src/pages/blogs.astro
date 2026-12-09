@@ -9,6 +9,8 @@ const blogFiles = Object.values(import.meta.glob('../content/blogs/*.md', { eage
 blogFiles.sort((a: any, b: any) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
 
 const hashtags = ["#GDGoCDCE", "#GDGDCE", "#BuildWithGDG", "#GDGOnCampus"];
+const submitPostMailtoUrl =
+  "mailto:gdg.dcechapter26@gmail.com?subject=Feature%20My%20Post%20on%20GDGoC%20DCE%20Wall&body=Hi%20GDGoC%20DCE%20Team%2C%0A%0AHere%20is%20my%20LinkedIn%20post%20link%20to%20feature%20on%20the%20Blogs%20Wall%20of%20Fame%3A%0A";
 const submitPostGmailUrl =
   "https://mail.google.com/mail/?view=cm&fs=1&to=gdg.dcechapter26@gmail.com&su=Feature%20My%20Post%20on%20GDGoC%20DCE%20Wall&body=Hi%20GDGoC%20DCE%20Team%2C%0A%0AHere%20is%20my%20LinkedIn%20post%20link%20to%20feature%20on%20the%20Blogs%20Wall%20of%20Fame%3A%0A";
 const feedbackFormUrl = "https://forms.gle/iHTRwhh8grpBHbMH8";
@@ -224,10 +226,9 @@ const feedbackFormUrl = "https://forms.gle/iHTRwhh8grpBHbMH8";
             </p>
           </div>
           <a
-            href={submitPostGmailUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2.5 text-base font-bold text-[#4285F4] hover:text-white transition-colors group/link"
+            href={submitPostMailtoUrl}
+            data-gmail-web={submitPostGmailUrl}
+            class="smart-email-link inline-flex items-center gap-2.5 text-base font-bold text-[#4285F4] hover:text-white transition-colors group/link"
           >
             <span class="border-b-2 border-[#4285F4] pb-0.5 group-hover/link:border-white transition-colors">Submit Your Post via Gmail</span>
             <svg class="w-4 h-4 transform group-hover/link:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -269,6 +270,20 @@ const feedbackFormUrl = "https://forms.gle/iHTRwhh8grpBHbMH8";
 
     <script>
       document.addEventListener('DOMContentLoaded', () => {
+        // Smart email handler: mailto on mobile (opens Gmail app compose), Gmail Web on desktop
+        document.querySelectorAll('.smart-email-link').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const isMobile =
+              /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+              (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+            const gmailWebUrl = link.getAttribute('data-gmail-web');
+            if (!isMobile && gmailWebUrl) {
+              e.preventDefault();
+              window.open(gmailWebUrl, '_blank', 'noopener,noreferrer');
+            }
+          });
+        });
+
         // One-click Hashtag Copy
         const copyBtns = document.querySelectorAll<HTMLButtonElement>('.hashtag-copy-btn');
         const toast = document.getElementById('copy-toast');
