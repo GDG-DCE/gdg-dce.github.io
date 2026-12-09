@@ -1,0 +1,25 @@
+# GDG on Campus — Dhanalakshmi College of Engineering (DCE)
+
+> Official student-led Google Developer Groups (GDG) on Campus chapter at Dhanalakshmi College of Engineering, Chennai, Tamil Nadu, India. Motto: Learn. Build. Connect. Grow.
+
+## Overview
+GDG on Campus DCE bridges classroom theory and industry software engineering through hands-on workshops, weekly technical seminars, open-source sprints, and hackathons across Cloud, Artificial Intelligence & Machine Learning, Web, Android, and Firebase.
+
+## Key Pages
+- [Home](https://gdg-dce.github.io/): Chapter mission, core pillars, faculty advisor, and organizing team.
+- [Events](https://gdg-dce.github.io/events): Upcoming and past workshops, tech talks, study jams, and hackathons.
+- [Resources](https://gdg-dce.github.io/resources): Curated developer guides, weekly seminar decks, reference materials, and assignments.
+- [Blogs & Wall of Fame](https://gdg-dce.github.io/blogs): Event recaps, member LinkedIn highlights, and student tech articles.
+- [Contact](https://gdg-dce.github.io/contact): Partnership, speaker, and collaboration inquiries.
+
+## Leadership & Mentorship
+- **Faculty Advisor:** Dr. Sivakumar M (Professor & Director – R&D, Dhanalakshmi College of Engineering)
+- **GDG on Campus Organizers:** Sri Dharshan G D, Umesh M, Bhavana Shree
+- **Mentor:** Vidhya S
+
+## Official Links & Socials
+- **Official GDG Community Portal:** https://gdg.community.dev/gdg-on-campus-dhanalakshmi-college-of-engineering-chennai-india/
+- **LinkedIn:** https://www.linkedin.com/company/gdg-on-campus-dce-chennai/
+- **GitHub Organization:** https://github.com/GDG-DCE
+- **Instagram:** https://www.instagram.com/gdg_dce26
+- **Email:** gdg.dcechapter26@gmail.com
