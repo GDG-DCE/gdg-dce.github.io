@@ -6,8 +6,19 @@ import AuroraBackground from "../components/AuroraBackground.astro";
 import AuroraCursor from "../components/AuroraCursor.astro";
 
 const eventFiles = Object.values(import.meta.glob('../content/events/*.md', { eager: true }));
-const upcomingEvents = eventFiles.filter((event: any) => event.frontmatter.status === 'upcoming');
-const pastEvents = eventFiles.filter((event: any) => event.frontmatter.status === 'past');
+
+const getTimestamp = (event: any) => {
+  const parsed = new Date(event.frontmatter?.date || '').getTime();
+  return Number.isNaN(parsed) ? 0 : parsed;
+};
+
+const upcomingEvents = eventFiles
+  .filter((event: any) => event.frontmatter?.status === 'upcoming')
+  .sort((a: any, b: any) => getTimestamp(a) - getTimestamp(b));
+
+const pastEvents = eventFiles
+  .filter((event: any) => event.frontmatter?.status === 'past')
+  .sort((a: any, b: any) => getTimestamp(b) - getTimestamp(a));
 ---
 
 <html lang="en" class="scroll-smooth">
@@ -67,7 +78,9 @@ const pastEvents = eventFiles.filter((event: any) => event.frontmatter.status ==
                     {event.frontmatter.time && <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-[#0F9D58]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>{event.frontmatter.time}</span>}
                     {event.frontmatter.location && <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-[#EA4335]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>{event.frontmatter.location}</span>}
                   </div>
-                  {event.frontmatter.rsvpLink && <a href={event.frontmatter.rsvpLink} target="_blank" class="inline-block px-6 py-2.5 bg-[#4285F4] text-white font-bold rounded-lg hover:bg-blue-600 transition-colors w-fit">RSVP Now</a>}
+                  {event.frontmatter.rsvpLink && event.frontmatter.rsvpLink !== '#' && (
+                    <a href={event.frontmatter.rsvpLink} target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-2.5 bg-[#4285F4] text-white font-bold rounded-lg hover:bg-blue-600 transition-colors w-fit">RSVP Now</a>
+                  )}
                 </div>
               </div>
             ))}
@@ -85,23 +98,43 @@ const pastEvents = eventFiles.filter((event: any) => event.frontmatter.status ==
            <p class="text-gray-500 italic">No past events yet.</p>
         ) : (
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
-            {pastEvents.map((event: any) => (
-              <div class="flex flex-col bg-[#1e1e1e] rounded-2xl overflow-hidden border-2 border-white/10 hover:border-[#0F9D58] hover:-translate-x-1.5 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_#0F9D58] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-300 ease-out group">
-                <div class="w-full h-48 bg-[#1a1c23] flex items-center justify-center overflow-hidden relative">
-                  {event.frontmatter.image ? (
-                    <img src={event.frontmatter.image} alt={event.frontmatter.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  ) : (
-                    <span class="text-gray-500 text-sm">No Image</span>
-                  )}
-                  <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full z-20 border border-white/10">{event.frontmatter.date}</div>
+            {pastEvents.map((event: any) => {
+              const hasEventLink = Boolean(event.frontmatter.rsvpLink && event.frontmatter.rsvpLink !== '#');
+              return (
+                <div class="flex flex-col bg-[#1e1e1e] rounded-2xl overflow-hidden border-2 border-white/10 hover:border-[#0F9D58] hover:-translate-x-1.5 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_#0F9D58] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-300 ease-out group">
+                  <div class="w-full h-48 bg-[#1a1c23] flex items-center justify-center overflow-hidden relative">
+                    {event.frontmatter.image ? (
+                      <img src={event.frontmatter.image} alt={event.frontmatter.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <span class="text-gray-500 text-sm">No Image</span>
+                    )}
+                    <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full z-20 border border-white/10">{event.frontmatter.date}</div>
+                  </div>
+                  <div class="p-6 flex flex-col flex-grow bg-[#1a1c23]">
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#0F9D58] transition-colors">{event.frontmatter.title}</h3>
+                    {event.frontmatter.description && <p class="text-gray-400 text-sm leading-relaxed mb-4">{event.frontmatter.description}</p>}
+                    {(event.frontmatter.location || hasEventLink) && (
+                      <div class="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-white/10">
+                        {event.frontmatter.location ? (
+                          <p class="text-gray-500 text-xs">{event.frontmatter.location}</p>
+                        ) : <span />}
+                        {hasEventLink && (
+                          <a
+                            href={event.frontmatter.rsvpLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F9D58] hover:text-green-400 transition-colors shrink-0 group/link"
+                          >
+                            View Event
+                            <svg class="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <div class="p-6 flex flex-col flex-grow bg-[#1a1c23]">
-                  <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#0F9D58] transition-colors">{event.frontmatter.title}</h3>
-                  {event.frontmatter.description && <p class="text-gray-400 text-sm leading-relaxed">{event.frontmatter.description}</p>}
-                  {event.frontmatter.location && <p class="text-gray-500 text-xs mt-3">{event.frontmatter.location}</p>}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

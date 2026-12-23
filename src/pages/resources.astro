@@ -52,7 +52,7 @@ archiveFiles.sort((a: any, b: any) => new Date(b.frontmatter.date).getTime() - n
              <p class="text-gray-500 italic">No codelabs found. Add markdown files to src/content/codelabs/ to see them here.</p>
           ) : (
             codelabFiles.map((post: any) => (
-              <a href={post.frontmatter.link} target="_blank" class="flex flex-col bg-[#1e1e1e] rounded-2xl overflow-hidden border-2 border-white/10 hover:border-[#EA4335] hover:-translate-x-1.5 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_#EA4335] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-300 ease-out group">
+              <a href={post.frontmatter.link} target="_blank" rel="noopener noreferrer" class="flex flex-col bg-[#1e1e1e] rounded-2xl overflow-hidden border-2 border-white/10 hover:border-[#EA4335] hover:-translate-x-1.5 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_#EA4335] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-300 ease-out group">
                 <div class="w-full h-48 bg-white flex items-center justify-center overflow-hidden relative">
                    <img src={post.frontmatter.image} alt={post.frontmatter.title} class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" />
                 </div>
@@ -82,11 +82,11 @@ archiveFiles.sort((a: any, b: any) => new Date(b.frontmatter.date).getTime() - n
             </div>
             <div>
               <h3 class="text-2xl font-bold text-white mb-2">Official Speaker Kit</h3>
-              <p class="text-gray-400">Download the GDG on Campus DCE presentation template and branding guidelines for your next session.</p>
+              <p class="text-gray-400">Download the GDG on Campus DCE weekly session kit template and branding guidelines for your next session.</p>
             </div>
           </div>
-          <a href="#" class="shrink-0 px-6 py-3 bg-[#F4B400] text-black font-bold rounded-md hover:bg-yellow-500 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(244,180,0,0.3)]">
-            Download PPT
+          <a href="/GDGoC-DCE-Weekly-Session-Kit.pdf" download class="shrink-0 px-6 py-3 bg-[#F4B400] text-black font-bold rounded-md hover:bg-yellow-500 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(244,180,0,0.3)]">
+            Download Kit (PDF)
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
           </a>
         </div>
@@ -108,7 +108,7 @@ archiveFiles.sort((a: any, b: any) => new Date(b.frontmatter.date).getTime() - n
                     <span class="text-gray-300 text-sm font-medium">{session.frontmatter.speaker}</span>
                   </div>
                   <div class="mt-auto pt-4 border-t border-white/10">
-                    <a href={session.frontmatter.deckLink} target="_blank" class="inline-flex items-center gap-2 text-sm font-bold text-[#F4B400] hover:text-yellow-400 transition-colors group/link">
+                    <a href={session.frontmatter.deckLink} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-[#F4B400] hover:text-yellow-400 transition-colors group/link">
                       View Deck
                       <svg class="w-4 h-4 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </a>
@@ -133,7 +133,7 @@ archiveFiles.sort((a: any, b: any) => new Date(b.frontmatter.date).getTime() - n
             The central hub for all GDG on Campus DCE projects. Explore open-source contributions, hackathon boilerplates, and code snippets from our workshops.
           </p>
         </div>
-        <a href="#" class="relative z-10 shrink-0 px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-all duration-300 transform group-hover:scale-105 flex items-center gap-2">
+        <a href="https://github.com/GDG-DCE" target="_blank" rel="noopener noreferrer" class="relative z-10 shrink-0 px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-all duration-300 transform group-hover:scale-105 flex items-center gap-2">
           View Repository
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
         </a>

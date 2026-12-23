@@ -6,7 +6,11 @@ import AuroraBackground from "../components/AuroraBackground.astro";
 import AuroraCursor from "../components/AuroraCursor.astro";
 
 const blogFiles = Object.values(import.meta.glob('../content/blogs/*.md', { eager: true }));
-blogFiles.sort((a: any, b: any) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
+blogFiles.sort(
+  (a: any, b: any) =>
+    new Date(b.frontmatter?.date || 0).getTime() -
+    new Date(a.frontmatter?.date || 0).getTime()
+);
 
 const hashtags = ["#GDGoCDCE", "#GDGDCE", "#BuildWithGDG", "#GDGOnCampus"];
 const submitPostMailtoUrl =
@@ -97,7 +101,7 @@ const feedbackFormUrl = "https://forms.gle/iHTRwhh8grpBHbMH8";
         <!-- Bento / Masonry Wall Grid -->
         {blogFiles.length === 0 ? (
           <div class="w-full bg-[#1a1c23] border border-white/5 rounded-2xl p-12 text-center">
-            <p class="text-gray-400 text-lg">No highlights posted yet. Add Markdown files to <code class="text-white">src/content/blogs/</code> to populate the Wall of Fame!</p>
+            <p class="text-gray-400 text-lg">No highlights posted yet. Check back soon for event recaps, project spotlights, and community features!</p>
           </div>
         ) : (
           <div id="blogs-bento-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
